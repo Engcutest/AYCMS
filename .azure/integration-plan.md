@@ -55,6 +55,6 @@
 - Added `migrations/versions/0001_initial_schema.py` for registrations, accounts, and payments. The migration contains schema only and was applied successfully to a temporary SQLite database; PostgreSQL dialect SQL generation also succeeded.
 - PostgreSQL apply remains pending: Docker Compose could not connect to the Docker Desktop engine, and no PostgreSQL server was listening on port 5432. Compose now waits for PostgreSQL health and applies Alembic before starting the API.
 - Backend compile passed; backend tests: 4 passed. All API routes returned their expected success or clean auth/validation status; no `500` responses.
-- Portal TypeScript/production build passed. Browser loaded the summit overview through Vite's `/api` proxy; `GET /api/summit/overview` returned `200` and rendered live backend data.
+- Portal TypeScript/production build passed. Browser loaded the summit overview through Vite's `/api` proxy; `GET /api/summit/overview` returned `200` and rendered live backend data. Portal unit tests still exit nonzero in this local Vitest/Fluent UI dependency setup; the output is dominated by missing dependency sourcemap warnings.
 - Mock client/data/state files and preview switcher were removed. A source scan found no `mock`, `mockData`, or `previewState` references under the portal `src/` directory.
 - Project remains `Integrating` until the migration is applied against a running PostgreSQL instance.

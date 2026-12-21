@@ -7,3 +7,4 @@ class TestResizeObserver implements ResizeObserver {
 }
 
 globalThis.ResizeObserver = TestResizeObserver;
+globalThis.localStorage = window.localStorage;
