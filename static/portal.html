@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendee Portal | AYCMS</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="portal-body">
+  <header class="portal-header">
+    <div class="brand">
+      <img src="/static/iayl-logo.jpeg" alt="IAYL">
+      <span>IAYL</span>
+    </div>
+  </header>
+  <main class="portal-shell">
+    <section class="login-card" id="loginCard">
+      <p class="eyebrow">Attendee access</p>
+      <h1>Sign in to your portal</h1>
+      <form id="loginForm">
+        <label class="field"><span>Email or phone</span><input id="identifier" required></label>
+        <label class="field"><span>Password</span><input id="password" type="password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <p id="loginMessage" class="login-message"></p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-title">
+        <div><p class="eyebrow">My pass</p><h1 id="dashName">Attendee Dashboard</h1></div>
+        <button id="logout" class="secondary">Sign out</button>
+      </div>
+      <div class="dashboard-grid">
+        <article class="pass-card">
+          <p>Event pass</p>
+          <h2>African Youth Changemakers Summit</h2>
+          <span class="paid-badge">Payment confirmed</span>
+        </article>
+        <article class="info-card">
+          <h3>Summit information</h3>
+          <p>Keep this portal open for updates, programme details and event guidance.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="/static/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>African Youth Changemakers Summit Registration</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">
+        <img src="/static/iayl-logo.jpeg" alt="International Assembly of Young Leaders">
+        <span>IAYL</span>
+      </div>
+      <a class="portal-link" href="/portal">Attendee login</a>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">International Assembly of Young Leaders</p>
+      <h1>African Youth Changemakers Summit</h1>
+      <p class="hero-note">Lead boldly. Build together. Create lasting change.</p>
+    </div>
+  </header>
+
+  <main class="registration-shell">
+    <div class="intro">
+      <p>Complete this short application in three steps. Your progress is saved as you move between sections.</p>
+      <div class="progress-meta"><span id="stepLabel">Step 1 of 3</span><strong id="progressValue">33%</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form id="registrationForm" novalidate>
+      <section class="step active" data-step="1">
+        <h2>Personal Information</h2>
+        <div class="field-grid">
+          <label class="field">
+            <span>First Name <b>*</b></span>
+            <input name="firstName" autocomplete="given-name" required>
+            <small class="error"></small>
+          </label>
+          <label class="field">
+            <span>Last Name <b>*</b></span>
+            <input name="lastName" autocomplete="family-name" required>
+            <small class="error"></small>
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <fieldset class="field">
+            <legend>Gender <b>*</b></legend>
+            <label class="radio"><input type="radio" name="gender" value="Male" required> Male</label>
+            <label class="radio"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="radio"><input type="radio" name="gender" value="Other"> Other</label>
+            <small class="error"></small>
+          </fieldset>
+          <label class="field">
+            <span>Date of Birth <b>*</b></span>
+            <input name="dateOfBirth" type="date" required>
+            <small class="error"></small>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Email Address <em>Optional</em></span>
+          <input name="email" type="email" autocomplete="email" placeholder="name@example.com">
+          <small class="hint">Used for confirmations and portal credentials.</small>
+          <small class="error"></small>
+        </label>
+        <label class="field">
+          <span>Confirm Email <em>Optional</em></span>
+          <input name="confirmEmail" type="email" autocomplete="email" placeholder="Confirm email address">
+          <small class="error"></small>
+        </label>
+        <label class="field">
+          <span>Phone / WhatsApp Number <b>*</b></span>
+          <input name="phone" type="tel" autocomplete="tel" placeholder="+256..." required>
+          <small class="hint">This number may receive an official mobile-money prompt.</small>
+          <small class="error"></small>
+        </label>
+        <label class="field">
+          <span>WhatsApp Number</span>
+          <input name="whatsapp" type="tel" autocomplete="tel" placeholder="+256...">
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Nationality <b>*</b></span>
+            <input name="nationality" autocomplete="country-name" required>
+            <small class="error"></small>
+          </label>
+          <label class="field">
+            <span>Region</span>
+            <input name="region">
+          </label>
+        </div>
+        <label class="field">
+          <span>City</span>
+          <input name="city" autocomplete="address-level2">
+        </label>
+        <div class="actions">
+          <button type="button" class="primary" data-next="2">Continue</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2>Motivation</h2>
+        <label class="field">
+          <span>How did you hear about this summit?</span>
+          <select name="heardFrom">
+            <option value="">Select an option</option>
+            <option>Social media</option>
+            <option>Friend or family</option>
+            <option>University or school</option>
+            <option>Community organization</option>
+            <option>News or website</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Why do you want to attend?</span>
+          <textarea name="motivation" rows="6" placeholder="Tell us about your goals and the change you want to create."></textarea>
+          <small class="hint">No credit card or mobile-money PIN is entered on this website.</small>
+        </label>
+        <label class="terms">
+          <input type="checkbox" name="termsAccepted" required>
+          <span>I have read, understood and agree to the Privacy Policy, Terms of Use and Refund Policy. <b>*</b></span>
+        </label>
+        <small class="error" id="termsError"></small>
+        <div class="actions split">
+          <button type="button" class="secondary" data-back="1">Back</button>
+          <button type="button" class="primary" data-next="3">Proceed to payment</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2>Registration Fee</h2>
+        <div class="fee-card">
+          <div>
+            <span>Amount</span>
+            <strong>UGX 30,000/=</strong>
+            <small>Registration fee</small>
+          </div>
+          <span class="fee-status">Payment required</span>
+        </div>
+        <fieldset class="provider-grid">
+          <legend>Choose a mobile-money provider</legend>
+          <label class="provider"><input type="radio" name="provider" value="MTN"> <span><strong>MTN</strong><small>Mobile Money</small></span></label>
+          <label class="provider"><input type="radio" name="provider" value="Airtel"> <span><strong>Airtel</strong><small>Money</small></span></label>
+        </fieldset>
+        <label class="field">
+          <span>Payment phone number <b>*</b></span>
+          <input id="paymentPhone" type="tel" placeholder="+256...">
+          <small class="hint">Use a number registered with the selected provider.</small>
+        </label>
+        <div class="warning">
+          <strong>Provider integration pending</strong>
+          <p>This page will request a provider prompt only after official MTN/Airtel merchant credentials are configured. No PIN is collected here.</p>
+        </div>
+        <div class="actions split">
+          <button type="button" class="secondary" data-back="2">Back</button>
+          <button type="button" class="primary" id="submitPayment">Start payment</button>
+        </div>
+        <div id="paymentResult" class="payment-result" hidden></div>
+      </section>
+    </form>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
