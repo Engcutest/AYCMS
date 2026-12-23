@@ -71,4 +71,18 @@ describe('AYCMS portal routes', () => {
     expect(await screen.findByRole('heading', { name: /let’s get to know you/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /continue to payment/i })).toBeInTheDocument();
   });
+
+  it('supports email or phone sign-in and OTP resend', async () => {
+    window.history.pushState({}, '', '/attendee/login');
+    render(<App />);
+    expect(await screen.findByLabelText(/email address or phone number/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /resend one-time password/i })).toBeInTheDocument();
+  });
+
+  it('includes an identifier field on the password change page', async () => {
+    window.history.pushState({}, '', '/attendee/password/change');
+    render(<App />);
+    expect(await screen.findByLabelText(/email address or phone number/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /update password/i })).toBeInTheDocument();
+  });
 });

@@ -30,6 +30,7 @@ export function RegisterPage() {
     });
     setBusy(false);
     if (result.status === 'data') navigate('/payment/status');
+    else if (result.status === 'error') setError(result.message || 'We could not start your registration. Please try again.');
     else setError('We could not start your registration. Please try again.');
   }
 

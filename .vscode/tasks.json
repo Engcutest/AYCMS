@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AYCMS: Start PostgreSQL",
+      "type": "shell",
+      "command": "docker compose up -d postgres",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AYCMS: Run DB Migrations",
+      "type": "shell",
+      "command": "python -m alembic -c services/aycms-api/alembic.ini upgrade head",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AYCMS: Start PostgreSQL & Migrate",
+      "dependsOn": ["AYCMS: Start PostgreSQL", "AYCMS: Run DB Migrations"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "AYCMS: Start Portal Dev Server",
+      "type": "shell",
+      "command": "npm --prefix services/aycms-portal run dev",
+      "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE",
+          "endsPattern": "Local:"
+        }
+      }
+    },
+    {
+      "label": "AYCMS: Run API Tests",
+      "type": "shell",
+      "command": "python -m pytest services/aycms-api/tests -q",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AYCMS: Run Portal Tests",
+      "type": "shell",
+      "command": "npm --prefix services/aycms-portal test",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { api } from '../api';
 
 export function ChangePasswordPage() {
   const navigate = useNavigate();
+  const [identifier, setIdentifier] = useState(() => api.getSavedIdentifier());
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -14,14 +15,16 @@ export function ChangePasswordPage() {
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault(); setError('');
+    if (!identifier.trim()) { setError('Enter your email address or phone number.'); return; }
     if (next.length < 12 || !/[A-Z]/.test(next) || !/[a-z]/.test(next) || !/\d/.test(next) || !/[^A-Za-z0-9]/.test(next)) {
       setError('Choose a password with at least 12 characters, an uppercase and lowercase letter, a number and a symbol.'); return;
     }
     if (next !== confirm) { setError('Your new passwords do not match.'); return; }
     setBusy(true);
-    const result = await api.changePassword(current, next);
+    const result = await api.changePassword(current, next, identifier);
     setBusy(false);
     if (result.status === 'data') setSaved(true);
+    else if (result.status === 'error') setError(result.message || 'We could not update your password. Please try again.');
     else setError('We could not update your password. Please try again.');
   }
   return (
@@ -32,6 +35,7 @@ export function ChangePasswordPage() {
           <h2>Set your new password</h2><p className="form-card-subtitle">Use this page for your first sign-in or to update your password.</p>
           {error && <MessageBar intent="error"><MessageBarBody>{error}</MessageBarBody></MessageBar>}
           <form onSubmit={submit} className="form-fields">
+            <Field label="Email address or phone number" required><Input required type="text" autoComplete="username" placeholder="you@example.org or +256 700 000 000" value={identifier} onChange={(e) => setIdentifier(e.target.value)} /></Field>
             <Field label="Current or one-time password" required><Input required type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} /></Field>
             <Field label="New password" required><Input required type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} /></Field>
             <Field label="Confirm new password" required><Input required type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} /></Field>

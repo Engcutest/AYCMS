@@ -3,8 +3,19 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+try:
+    import psycopg
+except ImportError:
+    psycopg = None
+
 from app.services.database import Database
 from app.services.security import hash_secret, verify_secret
+
+INTEGRITY_ERRORS = (sqlite3.IntegrityError, psycopg.IntegrityError) if psycopg is not None else (sqlite3.IntegrityError,)
+
+
+class IdentifierConflictError(Exception):
+    pass
 
 
 class RegistrationRepository:
@@ -70,19 +81,24 @@ class AccountRepository:
                 raise KeyError("identifier")
             otp = secrets.token_urlsafe(9)
             expires = (datetime.now(timezone.utc) + timedelta(hours=24)).isoformat()
-            connection.execute(
-                """
-                INSERT INTO accounts (
-                    registration_id, identifier, one_time_hash, one_time_expires, one_time_used
-                ) VALUES (?, ?, ?, ?, 0)
-                ON CONFLICT(registration_id) DO UPDATE SET
-                    identifier = excluded.identifier,
-                    one_time_hash = excluded.one_time_hash,
-                    one_time_expires = excluded.one_time_expires,
-                    one_time_used = 0
-                """,
-                (registration_id, identifier, hash_secret(otp), expires),
-            )
+            try:
+                connection.execute(
+                    """
+                    INSERT INTO accounts (
+                        registration_id, identifier, one_time_hash, one_time_expires, one_time_used
+                    ) VALUES (?, ?, ?, ?, 0)
+                    ON CONFLICT(registration_id) DO UPDATE SET
+                        identifier = excluded.identifier,
+                        one_time_hash = excluded.one_time_hash,
+                        one_time_expires = excluded.one_time_expires,
+                        one_time_used = 0
+                    """,
+                    (registration_id, identifier, hash_secret(otp), expires),
+                )
+            except INTEGRITY_ERRORS as exc:
+                raise IdentifierConflictError(
+                    f"An attendee account already exists for {identifier}"
+                ) from exc
             connection.execute(
                 "UPDATE registrations SET payment_status = 'paid', payment_provider = ? WHERE id = ?",
                 (provider, registration_id),
@@ -104,7 +120,7 @@ class AccountRepository:
                      signature, datetime.now(timezone.utc).isoformat()),
                 )
                 return True
-            except sqlite3.IntegrityError:
+            except INTEGRITY_ERRORS:
                 return False
 
     def request_otp(self, identifier: str) -> Optional[tuple[str, str]]:

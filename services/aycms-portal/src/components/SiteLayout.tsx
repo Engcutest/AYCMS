@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import type { MouseEvent } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@fluentui/react-components';
 import { ArrowRight20Regular, PersonCircle20Regular } from '@fluentui/react-icons';
 
@@ -10,7 +11,12 @@ const navItems = [
 
 export function SiteLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const authRoute = location.pathname.startsWith('/attendee/');
+  const go = (to: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    navigate(to);
+  };
   return (
     <div className="site-frame">
       <header className="site-header">
@@ -30,8 +36,8 @@ export function SiteLayout() {
             </nav>
           )}
           <div className="header-actions">
-            {!authRoute && <Button as="a" href="/attendee/login" appearance="subtle" icon={<PersonCircle20Regular />}>Attendee sign in</Button>}
-            <Button as="a" href="/register" appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Create account</Button>
+            {!authRoute && <Button as="a" href="/attendee/login" onClick={go('/attendee/login')} appearance="subtle" icon={<PersonCircle20Regular />}>Attendee sign in</Button>}
+            <Button as="a" href="/register" onClick={go('/register')} appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Create account</Button>
           </div>
         </div>
       </header>

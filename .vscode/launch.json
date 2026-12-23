@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AYCMS API (FastAPI - SQLite dev)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "cwd": "${workspaceFolder}/services/aycms-api",
+      "args": ["app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"],
+      "env": {
+        "ENVIRONMENT": "Development",
+        "JWT_SECRET": "local-development-only-secret-change-me"
+      },
+      "jinja": true
+    },
+    {
+      "name": "AYCMS API (FastAPI - PostgreSQL)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "cwd": "${workspaceFolder}/services/aycms-api",
+      "args": ["app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"],
+      "env": {
+        "ENVIRONMENT": "Development",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/aycms",
+        "JWT_SECRET": "local-development-only-secret-change-me"
+      },
+      "preLaunchTask": "AYCMS: Start PostgreSQL & Migrate",
+      "jinja": true
+    },
+    {
+      "name": "AYCMS Portal (Browser)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/services/aycms-portal/src",
+      "preLaunchTask": "AYCMS: Start Portal Dev Server"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "AYCMS Full Stack (SQLite)",
+      "configurations": ["AYCMS API (FastAPI - SQLite dev)", "AYCMS Portal (Browser)"]
+    },
+    {
+      "name": "AYCMS Full Stack (PostgreSQL)",
+      "configurations": ["AYCMS API (FastAPI - PostgreSQL)", "AYCMS Portal (Browser)"]
+    }
+  ]
+}

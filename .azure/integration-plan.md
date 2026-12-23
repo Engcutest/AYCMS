@@ -57,4 +57,6 @@
 - Portal TypeScript/production build passed. Vite proxy verification returned `200` for `GET /api/summit/overview` and `201` for `POST /api/registrations` against PostgreSQL.
 - Two uniquely tagged smoke registrations and their related records were removed; `registrations`, `accounts`, and `payments` are empty after verification.
 - Mock client/data/state files and preview switcher were removed. A source scan found no `mock`, `mockData`, or `previewState` references under the portal `src/` directory.
-- Portal unit tests still exit nonzero in the local Vitest/Fluent UI dependency setup; output is dominated by missing dependency sourcemap warnings. Production build and E2E API checks pass.
+- Portal unit tests now pass (`5/5` passed in Vitest) after routing `@fluentui/react-icons` to its CommonJS build during tests and adding an in-memory `localStorage` fallback for Node 26/jsdom. Production build and E2E API checks pass.
+- Backend API tests expanded and pass (`6/6` passed in pytest), including PostgreSQL `IntegrityError` handling in `record_payment`, identifier conflict handling (`409`), duplicate callback protection, OTP consumption/replacement flow, and phone-only registration with failed payment callback.
+- Added VS Code debug configurations (`.vscode/launch.json`, `.vscode/tasks.json`) and `.env.example` templates for both services.

@@ -15,7 +15,11 @@ from app.schemas.routes import (
     Login,
 )
 from app.services.database import Database
-from app.services.repository import RegistrationRepository, AccountRepository
+from app.services.repository import (
+    IdentifierConflictError,
+    RegistrationRepository,
+    AccountRepository,
+)
 from app.services.communication import CommunicationProvider
 from app.services.security import create_access_token, decode_access_token
 
@@ -118,7 +122,10 @@ def provider_callback(body: ProviderCallback):
     if not recorded:
         return error_response(409, "PAYMENT_ALREADY_RECORDED", "Payment callback already recorded")
     if body.status == "paid":
-        identifier, otp = accounts.provision_from_payment(body.registrationId, body.provider)
+        try:
+            identifier, otp = accounts.provision_from_payment(body.registrationId, body.provider)
+        except IdentifierConflictError as exc:
+            return error_response(409, "ACCOUNT_ALREADY_EXISTS", str(exc))
         communication.send_otp(identifier, otp)
         return {"status": "paid", "paymentId": body.paymentId, "identifier": identifier,
                 "delivery": "logging-fallback"}

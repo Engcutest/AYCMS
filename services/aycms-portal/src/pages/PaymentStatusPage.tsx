@@ -1,13 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Badge, Button, Card, Divider } from '@fluentui/react-components';
 import { ArrowRight20Regular, ArrowSync20Regular, CheckmarkCircle20Regular, Clock20Regular, ShieldLock20Regular } from '@fluentui/react-icons';
 import { api, type ApiResult, type PaymentSummary } from '../api';
 import { StatusView } from '../components/StatusView';
 
 export function PaymentStatusPage() {
+  const navigate = useNavigate();
   const [result, setResult] = useState<ApiResult<PaymentSummary> | null>(null);
   const load = useCallback(async () => setResult(await api.getPayment()), []);
   useEffect(() => { void load(); }, [load]);
+  const go = (to: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    navigate(to);
+  };
   const paymentStatus = result?.status === 'data' ? result.data.status : 'pending';
   const isPaid = paymentStatus === 'paid';
   const isFailed = paymentStatus === 'failed';
@@ -30,7 +36,7 @@ export function PaymentStatusPage() {
           <div className="payment-footer"><span><ShieldLock20Regular /> We never ask for your mobile money PIN.</span><Button appearance="secondary" icon={<ArrowSync20Regular />} onClick={() => void load()}>Check status</Button></div>
         </Card>
       )}</StatusView>
-      <div className="payment-next"><div><strong>Already paid?</strong><span>Your account will be ready as soon as the provider confirms.</span></div><Button as="a" href="/attendee/login" appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Attendee sign in</Button></div>
+      <div className="payment-next"><div><strong>Already paid?</strong><span>Your account will be ready as soon as the provider confirms.</span></div><Button as="a" href="/attendee/login" onClick={go('/attendee/login')} appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Attendee sign in</Button></div>
       <p className="payment-help">Need a hand? <a href="mailto:support@iayl.org">Contact our support team</a></p>
     </div>
   );

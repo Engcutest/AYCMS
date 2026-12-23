@@ -52,8 +52,11 @@ export interface ApiClient {
   getPayment(): Promise<ApiResult<PaymentSummary>>;
   getAttendee(): Promise<ApiResult<AttendeeSummary>>;
   register(input: RegistrationInput): Promise<ApiResult<{ id: number }>>;
-  login(email: string, password: string): Promise<ApiResult<LoginResponse>>;
-  changePassword(currentPassword: string, newPassword: string): Promise<ApiResult<{ changed: true }>>;
+  login(identifier: string, password: string): Promise<ApiResult<LoginResponse>>;
+  requestOneTime(identifier: string): Promise<ApiResult<{ message: string }>>;
+  changePassword(currentPassword: string, newPassword: string, identifier?: string): Promise<ApiResult<{ changed: true }>>;
+  getSavedIdentifier(): string;
+  signOut(): void;
 }
 
 export { liveClient as api } from './client';

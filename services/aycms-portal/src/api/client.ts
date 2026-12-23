@@ -8,7 +8,8 @@ import type {
   SummitOverview,
 } from './index';
 
-const apiBase = `${import.meta.env.VITE_API_BASE_URL ?? ''}/api`.replace(/\/$/, '');
+const apiRoot = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+const apiBase = `${apiRoot}/api`;
 const registrationKey = 'aycms.registrationId';
 const identifierKey = 'aycms.identifier';
 const tokenKey = 'aycms.accessToken';
@@ -95,23 +96,34 @@ export const liveClient: ApiClient = {
     return response;
   }),
 
-  login: (email: string, password: string) => result(async () => {
-    localStorage.setItem(identifierKey, email);
+  login: (identifier: string, password: string) => result(async () => {
+    const cleanIdentifier = identifier.trim();
+    localStorage.setItem(identifierKey, cleanIdentifier);
     const response = await request<{
       status: LoginResponse['status'];
       accessToken?: string;
     }>('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ identifier: email, password }),
+      body: JSON.stringify({ identifier: cleanIdentifier, password }),
     });
     if (response.accessToken) localStorage.setItem(tokenKey, response.accessToken);
     else localStorage.removeItem(tokenKey);
     return { status: response.status };
   }),
 
-  changePassword: (currentPassword: string, newPassword: string) => result(async () => {
-    const identifier = localStorage.getItem(identifierKey);
-    if (!identifier) throw new ApiError('Enter your account email by signing in first.');
+  requestOneTime: (identifier: string) => result(async () => {
+    const cleanIdentifier = identifier.trim();
+    if (!cleanIdentifier) throw new ApiError('Enter your email address or phone number first.');
+    return request<{ message: string }>('/auth/one-time/request', {
+      method: 'POST',
+      body: JSON.stringify({ identifier: cleanIdentifier }),
+    });
+  }),
+
+  changePassword: (currentPassword: string, newPassword: string, identifierOverride?: string) => result(async () => {
+    const identifier = (identifierOverride ?? localStorage.getItem(identifierKey) ?? '').trim();
+    if (!identifier) throw new ApiError('Enter your account email or phone number.');
+    localStorage.setItem(identifierKey, identifier);
     await request('/auth/password/change', {
       method: 'POST',
       body: JSON.stringify({ identifier, currentPassword, newPassword }),
@@ -123,4 +135,11 @@ export const liveClient: ApiClient = {
     localStorage.setItem(tokenKey, login.accessToken);
     return { changed: true };
   }),
+
+  getSavedIdentifier: () => localStorage.getItem(identifierKey) ?? '',
+
+  signOut: () => {
+    localStorage.removeItem(tokenKey);
+    localStorage.removeItem(identifierKey);
+  },
 };

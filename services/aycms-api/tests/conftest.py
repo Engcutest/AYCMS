@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 TEST_DATABASE = ROOT / "test-aycms.db"
 os.environ["ENVIRONMENT"] = "Development"
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DATABASE}"
-os.environ["JWT_SECRET"] = "test-secret"
+os.environ["JWT_SECRET"] = "test-secret-with-at-least-32-bytes-length"
 
 
 @pytest.fixture(autouse=True)

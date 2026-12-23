@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Badge, Button, Card, CardFooter, CardHeader, Divider } from '@fluentui/react-components';
 import { ArrowRight20Regular, CalendarLtr20Regular, CheckmarkCircle20Regular, Location20Regular, PeopleCommunity20Regular, Sparkle20Regular } from '@fluentui/react-icons';
 import { api, type ApiResult } from '../api';
@@ -11,9 +11,14 @@ type Overview = {
 };
 
 export function OverviewPage() {
+  const navigate = useNavigate();
   const [result, setResult] = useState<ApiResult<Overview> | null>(null);
   const load = useCallback(async () => setResult(await api.getOverview() as ApiResult<Overview>), []);
   useEffect(() => { void load(); }, [load]);
+  const go = (to: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    navigate(to);
+  };
 
   return (
     <div className="overview-page">
@@ -24,7 +29,7 @@ export function OverviewPage() {
           <h1>Young people.<br /><span>Lasting change.</span></h1>
           <p className="hero-intro">Meet the changemakers building a better future for Africa. Four days of ideas, connection and action in the heart of Kampala.</p>
           <div className="hero-buttons">
-            <Button as="a" href="/register" appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after">Start your registration</Button>
+            <Button as="a" href="/register" onClick={go('/register')} appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after">Start your registration</Button>
             <a className="text-link" href="#summit-details">Explore the summit <span>↓</span></a>
           </div>
           <div className="hero-proof"><span className="proof-icon"><PeopleCommunity20Regular /></span><span><strong>One community.</strong><br />A continent of possibility.</span></div>
@@ -71,7 +76,7 @@ export function OverviewPage() {
                   <div className="summit-card-details"><span><Location20Regular /> {summit.location}</span><span><CalendarLtr20Regular /> {summit.year}</span></div>
                   {isMain && <p>{data.description}</p>}
                   {!isMain && <p>A focused space for emerging leaders to exchange ideas, build partnerships and strengthen youth leadership.</p>}
-                  <CardFooter><Button as="a" href="/register" appearance={isMain ? 'primary' : 'secondary'} icon={<ArrowRight20Regular />} iconPosition="after">Register your interest</Button></CardFooter>
+                  <CardFooter><Button as="a" href="/register" onClick={go('/register')} appearance={isMain ? 'primary' : 'secondary'} icon={<ArrowRight20Regular />} iconPosition="after">Register your interest</Button></CardFooter>
                 </Card>
               );
             })}
@@ -81,7 +86,7 @@ export function OverviewPage() {
 
       <section className="steps-band">
         <div className="content-width steps-content">
-          <div className="steps-title"><p className="eyebrow">Simple to get started</p><h2>Your seat is<br />three steps away.</h2><Button as="a" href="/register" appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Create account</Button></div>
+          <div className="steps-title"><p className="eyebrow">Simple to get started</p><h2>Your seat is<br />three steps away.</h2><Button as="a" href="/register" onClick={go('/register')} appearance="primary" icon={<ArrowRight20Regular />} iconPosition="after">Create account</Button></div>
           <div className="step-list">
             <div className="step-item"><span>01</span><div><h3>Tell us about you</h3><p>Share a few details and what brings you here.</p></div></div>
             <Divider />

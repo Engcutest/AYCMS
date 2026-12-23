@@ -195,7 +195,7 @@ aycms/
 
 ## 9. Next Steps
 
-1. Run **azure-project-scaffold** to execute this plan
-2. Run **azure-project-integrate** to wire the frontend to live data, smoke-test the backend, and create the migrations
-3. Run **azure-debug-plan** → **azure-debug-generate** for Docker emulators and VS Code debugging
-4. Run the **azure-deploy** agent when ready; it uses **azure-app-onboard** for architecture, cost estimation, IaC generation, provisioning, and health verification
+1. ✅ Run **azure-project-scaffold** to execute this plan
+2. ✅ Run **azure-project-integrate** to wire the frontend to live data, smoke-test the backend, and create the migrations
+3. ✅ Configure local debugging and env templates (`.vscode/launch.json`, `.vscode/tasks.json`, `.env.example` files) and verify all API & portal tests pass
+4. Run the **azure-deploy** agent when ready for cloud provisioning and deployment; it uses **azure-app-onboard** for architecture, cost estimation, IaC generation, provisioning, and health verification
