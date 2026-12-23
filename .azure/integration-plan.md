@@ -52,9 +52,9 @@
 
 ## Integration results
 
-- Added `migrations/versions/0001_initial_schema.py` for registrations, accounts, and payments. The migration contains schema only and was applied successfully to a temporary SQLite database; PostgreSQL dialect SQL generation also succeeded.
-- PostgreSQL apply remains pending: Docker Compose could not connect to the Docker Desktop engine, and no PostgreSQL server was listening on port 5432. Compose now waits for PostgreSQL health and applies Alembic before starting the API.
-- Backend compile passed; backend tests: 4 passed. All API routes returned their expected success or clean auth/validation status; no `500` responses.
-- Portal TypeScript/production build passed. Browser loaded the summit overview through Vite's `/api` proxy; `GET /api/summit/overview` returned `200` and rendered live backend data. Portal unit tests still exit nonzero in this local Vitest/Fluent UI dependency setup; the output is dominated by missing dependency sourcemap warnings.
+- Added `migrations/versions/0001_initial_schema.py` for registrations, accounts, and payments. The migration contains schema only and applied successfully to the local PostgreSQL `aycms` database.
+- PostgreSQL route smoke passed for every route: successful reads/writes and expected auth responses; no `500` responses. Fixed a boolean binding discovered by the PostgreSQL registration insert.
+- Portal TypeScript/production build passed. Vite proxy verification returned `200` for `GET /api/summit/overview` and `201` for `POST /api/registrations` against PostgreSQL.
+- Two uniquely tagged smoke registrations and their related records were removed; `registrations`, `accounts`, and `payments` are empty after verification.
 - Mock client/data/state files and preview switcher were removed. A source scan found no `mock`, `mockData`, or `previewState` references under the portal `src/` directory.
-- Project remains `Integrating` until the migration is applied against a running PostgreSQL instance.
+- Portal unit tests still exit nonzero in the local Vitest/Fluent UI dependency setup; output is dominated by missing dependency sourcemap warnings. Production build and E2E API checks pass.

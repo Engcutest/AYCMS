@@ -29,7 +29,7 @@ class RegistrationRepository:
                     data.firstName, data.lastName, data.gender, data.dateOfBirth.isoformat(),
                     str(data.email) if data.email else None, data.phone, data.whatsapp,
                     data.nationality, data.region, data.city, data.motivation,
-                    data.heardFrom, 1, datetime.now(timezone.utc).isoformat(),
+                    data.heardFrom, True, datetime.now(timezone.utc).isoformat(),
                 ),
             )
             if self.database.is_sqlite:
