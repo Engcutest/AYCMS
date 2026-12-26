@@ -26,7 +26,7 @@ a { color: inherit; }
 .site-frame { min-height: 100vh; display: flex; flex-direction: column; }
 .page-main { flex: 1; }
 .content-width { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-.site-header { background: rgba(255,255,255,.94); border-bottom: 1px solid #e8eef4; position: relative; z-index: 4; }
+.site-header { background: linear-gradient(90deg, rgba(248,252,255,.96) 0%, rgba(248,252,255,.90) 58%, rgba(23,50,77,.58) 100%), url('/assets/gyc-berlin-banner.webp') center 58%/cover no-repeat; border-bottom: 1px solid #dbe6ef; position: relative; z-index: 4; }
 .header-inner { width: min(1280px, calc(100% - 48px)); min-height: 80px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .brand { text-decoration: none; display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
 .brand img { width: 43px; height: 43px; object-fit: cover; border-radius: 50%; }

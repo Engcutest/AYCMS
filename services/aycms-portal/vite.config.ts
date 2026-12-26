@@ -1,10 +1,7 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-const rootDir = path.dirname(fileURLToPath(import.meta.url));
-const iconsCjsDir = path.join(rootDir, 'node_modules/@fluentui/react-icons/lib-cjs');
+const iconsCjsDir = new URL('./node_modules/@fluentui/react-icons/', import.meta.url);
 
 const fluentIconsCjsPlugin = {
   name: 'fluent-icons-cjs-for-vitest',
@@ -13,20 +10,20 @@ const fluentIconsCjsPlugin = {
     const norm = source.replace(/\\/g, '/');
     const imp = importer?.replace(/\\/g, '/') ?? '';
     if (norm === '@fluentui/react-icons/providers' || norm.endsWith('@fluentui/react-icons/lib/providers') || norm.endsWith('@fluentui/react-icons/lib/providers.js')) {
-      return path.join(iconsCjsDir, 'providers.js');
+      return new URL('providers.cjs', iconsCjsDir).pathname;
     }
     if (norm === '@fluentui/react-icons' || norm === '@fluentui/react-icons/svg' || norm.endsWith('@fluentui/react-icons/lib/index') || norm.endsWith('@fluentui/react-icons/lib/index.js')) {
-      return path.join(iconsCjsDir, 'index.js');
+      return new URL('index.cjs', iconsCjsDir).pathname;
     }
-    if (imp.includes('@fluentui/react-icons/lib/') && source.startsWith('.') && !path.extname(source)) {
-      return path.resolve(path.dirname(importer!), `${source}.js`);
+    if (imp.includes('@fluentui/react-icons/lib/') && source.startsWith('.') && !norm.endsWith('.js') && !norm.endsWith('.cjs')) {
+      return `${importer!.replace(/\\/g, '/')}/${source}.js`;
     }
     return null;
   },
 };
 
 export default defineConfig(({ mode }) => {
-  const isTest = mode === 'test' || Boolean(process.env.VITEST);
+  const isTest = mode === 'test';
   return {
     plugins: [react(), ...(isTest ? [fluentIconsCjsPlugin] : [])],
     server: {
@@ -34,7 +31,7 @@ export default defineConfig(({ mode }) => {
       allowedHosts: true,
       strictPort: false,
       proxy: {
-        '/api': { target: process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:8000', changeOrigin: true },
+        '/api': { target: 'http://localhost:8000', changeOrigin: true },
       },
     },
     test: {

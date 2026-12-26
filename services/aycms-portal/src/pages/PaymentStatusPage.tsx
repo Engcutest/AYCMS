@@ -20,16 +20,16 @@ export function PaymentStatusPage() {
 
   return (
     <div className="payment-page content-width">
-      <div className="page-eyebrow"><span className="eyebrow">YOUR REGISTRATION</span><span className="step-label">Step 2 of 3</span></div>
-      <h1>Payment confirmation</h1>
-      <p className="page-lead">{isPaid ? 'Your payment is confirmed. Your attendee account is ready.' : isFailed ? 'Your provider could not confirm the payment. Please contact support.' : 'Your registration is saved. We’re waiting for your mobile money provider to confirm payment.'}</p>
+      <div className="page-eyebrow"><span className="eyebrow">YOUR GYC 2027 APPLICATION</span><span className="step-label">Step 2 of 3</span></div>
+      <h1>Application status</h1>
+      <p className="page-lead">{isPaid ? 'Your application is confirmed. Your delegate account is ready.' : isFailed ? 'We could not confirm the application update. Please contact the GYC team.' : 'Your application is saved. Selection results are announced on March 25, 2027.'}</p>
       <StatusView result={result} onRetry={() => void load()}>{(payment) => (
         <Card className="payment-card">
-          <div className="payment-status-head"><span className="pending-icon">{isPaid ? <CheckmarkCircle20Regular /> : <Clock20Regular />}</span><div><Badge appearance="tint" color={isPaid ? 'success' : isFailed ? 'danger' : 'warning'}>{isPaid ? 'Payment confirmed' : isFailed ? 'Payment failed' : 'Confirmation pending'}</Badge><h2>{isPaid ? 'Your summit place is confirmed.' : isFailed ? 'Payment needs attention.' : 'One last step to your summit.'}</h2><p>{isPaid ? 'Your payment has been received.' : isFailed ? 'Please contact support for help completing your registration.' : 'Check your phone for the MTN or Airtel Money prompt and approve the payment.'}</p></div></div>
+          <div className="payment-status-head"><span className="pending-icon">{isPaid ? <CheckmarkCircle20Regular /> : <Clock20Regular />}</span><div><Badge appearance="tint" color={isPaid ? 'success' : isFailed ? 'danger' : 'warning'}>{isPaid ? 'Application confirmed' : isFailed ? 'Application needs attention' : 'Selection pending'}</Badge><h2>{isPaid ? 'Your Berlin place is confirmed.' : isFailed ? 'Application needs attention.' : 'Waiting for the GYC selection result.'}</h2><p>{isPaid ? 'Your delegate account is ready.' : isFailed ? 'Please contact the GYC team for help with your application.' : 'The selection committee will announce results on March 25, 2027.'}</p></div></div>
           <div className="payment-info">
             <div><small>Registration reference</small><strong>{payment.reference}</strong></div>
-            <div><small>Amount due</small><strong>{payment.amount}</strong></div>
-            <div><small>Payment method</small><strong>{payment.provider} Money</strong></div>
+            <div><small>Participation plan</small><strong>{payment.amount}</strong></div>
+            <div><small>Application route</small><strong>{payment.provider}</strong></div>
           </div>
           <Divider />
           <div className="payment-timeline"><span className="timeline-check"><CheckmarkCircle20Regular /></span><div><strong>Registration received</strong><small>Your attendee details are safely saved.</small></div><i /><span className={isPaid ? 'timeline-check' : 'timeline-pending'}>{isPaid ? <CheckmarkCircle20Regular /> : <Clock20Regular />}</span><div><strong>{isPaid ? 'Payment received' : isFailed ? 'Payment not confirmed' : 'Provider confirmation'}</strong><small>{isPaid ? 'Your place is confirmed.' : isFailed ? 'Contact support to continue.' : 'This may take a moment after you approve.'}</small></div></div>

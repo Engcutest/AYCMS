@@ -8,7 +8,7 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [form, setForm] = useState({ firstName: '', lastName: '', gender: '', dateOfBirth: '', email: '', country: 'Uganda', phone: '', reason: '', termsAccepted: false });
+  const [form, setForm] = useState({ firstName: '', lastName: '', gender: '', dateOfBirth: '', email: '', country: '', phone: '', reason: '', termsAccepted: false });
   const update = (key: keyof typeof form) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((value) => ({ ...value, [key]: event.target.value }));
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -41,7 +41,7 @@ export function RegisterPage() {
         <p className="eyebrow">Your future starts here</p>
         <h1>Let’s get to know you.</h1>
         <p>Tell us a little about yourself and why you’re ready to make a difference. Your registration takes just a few minutes.</p>
-        <div className="form-assurance"><span><CheckmarkCircle20Regular /></span><div><strong>Registration fee</strong><small>UGX 30,000 · paid securely via MTN or Airtel Money</small></div></div>
+        <div className="form-assurance"><span><CheckmarkCircle20Regular /></span><div><strong>GYC 2027 application</strong><small>Scholarship deadline: March 10, 2027 · Ages 18–45</small></div></div>
       </div>
       <Card className="form-card">
         <div className="form-progress"><span className="progress-active">01 <small>Your details</small></span><i /><span>02 <small>Payment</small></span><i /><span>03 <small>You're in</small></span></div>
@@ -60,7 +60,7 @@ export function RegisterPage() {
             <Input type="email" autoComplete="email" placeholder="you@example.org" value={form.email} onChange={update('email')} />
           </Field>
           <div className="form-row">
-            <Field label="Country" required><Select required value={form.country} onChange={update('country')}><option>Uganda</option><option>Kenya</option><option>Rwanda</option><option>Tanzania</option><option>Other</option></Select></Field>
+            <Field label="Country" required><Select required value={form.country} onChange={update('country')}><option value="">Select country</option><option>Afghanistan</option><option>Germany</option><option>Kenya</option><option>Nigeria</option><option>Uganda</option><option>United Kingdom</option><option>United States</option><option>Other</option></Select></Field>
             <Field label="Mobile number" required hint="Include your country code."><Input required type="tel" autoComplete="tel" placeholder="+256 700 000 000" value={form.phone} onChange={update('phone')} /></Field>
           </div>
           <Field label="What brings you to the summit?" required hint="At least 20 characters. Tell us about your work or the change you want to make.">

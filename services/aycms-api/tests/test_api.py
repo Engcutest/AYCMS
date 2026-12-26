@@ -21,8 +21,8 @@ def test_summit_overview(client):
     response = client.get("/api/summit/overview")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["name"] == "African Youth Changemakers Summit"
-    assert payload["forum"]["name"] == "IAYL Leadership Forum"
+    assert payload["name"] == "Global Youth Convention 2027"
+    assert payload["forum"]["name"] == "Fully Funded Scholarship"
 
 
 def test_registration_payment_callback_login_flow(client):

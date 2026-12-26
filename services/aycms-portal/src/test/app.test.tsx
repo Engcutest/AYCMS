@@ -17,14 +17,14 @@ beforeEach(() => {
     const url = String(input);
     if (url.endsWith('/api/summit/overview')) {
       return jsonResponse({
-        name: 'African Youth Changemakers Summit',
-        location: 'Kampala, Uganda',
+        name: 'Global Youth Convention 2027',
+        location: 'Berlin, Germany',
         year: '2027',
-        status: 'Registration open',
-        description: 'A gathering for emerging leaders.',
-        dates: 'August 18-21, 2027',
-        registrationDeadline: 'June 30, 2027',
-        forum: { name: 'IAYL Leadership Forum', location: 'Kampala, Uganda', year: '2027', status: 'Limited funding' },
+        status: 'Applications open',
+        description: 'An international youth leadership convention.',
+        dates: 'June 1-4, 2027',
+        registrationDeadline: 'March 10, 2027',
+        forum: { name: 'Fully Funded Scholarship', location: 'Berlin, Germany', year: '2027', status: '70 seats' },
       });
     }
     if (url.endsWith('/api/attendee/me')) {
@@ -48,12 +48,12 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe('AYCMS portal routes', () => {
+describe('GYC portal routes', () => {
   it('renders the summit overview and a visible create-account action', async () => {
     render(<App />);
-    expect(await screen.findByRole('heading', { name: /young people/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /youth voices/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /create account/i }).length).toBeGreaterThan(0);
-    expect(await screen.findByText('IAYL Leadership Forum')).toBeInTheDocument();
+    expect(await screen.findByText('Fully Funded Scholarship')).toBeInTheDocument();
   });
 
   it('shows the signed-in attendee dashboard from the API', async () => {

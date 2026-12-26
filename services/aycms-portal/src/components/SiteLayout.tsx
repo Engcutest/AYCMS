@@ -21,11 +21,11 @@ export function SiteLayout() {
     <div className="site-frame">
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" to="/" aria-label="AYCMS home">
-            <img src="/assets/iayl-logo.jpeg" alt="International Assembly of Youth Leaders" />
+          <Link className="brand" to="/" aria-label="GYC 2027 home">
+            <img src="/assets/iayl-logo.jpeg" alt="HISA - Public Policy Research Institute" />
             <span className="brand-copy">
-              <strong>AYCMS <span>2027</span></strong>
-              <small>African Youth Changemakers Summit</small>
+              <strong>GYC <span>2027</span></strong>
+              <small>Berlin, Germany</small>
             </span>
           </Link>
           {!authRoute && (
