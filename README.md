@@ -35,6 +35,12 @@ npm --prefix services/aycms-portal run dev
 
 The portal's Vite proxy forwards `/api` requests to `http://localhost:8000`. The local portal is available at `http://localhost:5173`, and the API health check is at `http://localhost:8000/api/health`. These development services require this computer and Docker Desktop to remain on; they are not a public internet deployment.
 
+### Deploy the portal to Netlify
+
+The root `netlify.toml` builds from `services/aycms-portal` and publishes its `dist` directory. The portal's `public/_redirects` file sends direct route requests such as `/register` and `/payment/status` back to the React app, preventing Netlify's page-not-found response.
+
+For a live deployment, set `VITE_API_BASE_URL` in Netlify's build environment to the public origin of a separately deployed API, for example `https://api.example.org`. Do not leave it empty or set it to `localhost`; those values only work with the local Vite proxy. The API and PostgreSQL services must be hosted separately from the static Netlify site.
+
 ## Current implementation
 
 - Registration with inline validation and required-field warnings
@@ -64,9 +70,8 @@ The African Youth Changemakers Summit is organized by the International Assembly
 
 ### Payment methods
 
-- MTN Mobile Money: clicking **Pay Now** sends a prompt to the attendee's provided phone number.
-- Airtel Money: clicking **Pay Now** sends a prompt to the attendee's provided phone number.
-- Airtel merchant code: `7319374`.
+- MTN Mobile Money and Airtel Money: **Pay Now** opens a phone-number confirmation dialog. Sending live prompts is not enabled until provider integration is configured.
+- Airtel merchant code: enter `7319374` in Airtel Money and follow the provider's prompts. Enter the PIN only in the provider menu.
 - Bank transfer:
   - Account number: `9030028440382`
   - Account name: `JOSHIE GROUP CO. LIMITED`
