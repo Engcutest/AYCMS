@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-const iconsCjsDir = new URL('./node_modules/@fluentui/react-icons/', import.meta.url);
+const iconsCjsDir = new URL('./node_modules/@fluentui/react-icons/lib-cjs/', import.meta.url);
 
 const fluentIconsCjsPlugin = {
   name: 'fluent-icons-cjs-for-vitest',

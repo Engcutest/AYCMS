@@ -33,6 +33,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
       : response.statusText;
     throw new ApiError(message || `Request failed (${response.status})`);
   }
+  if (payload === null) {
+    throw new ApiError('Summit services are temporarily unavailable. Please try again.');
+  }
   return payload as T;
 }
 
