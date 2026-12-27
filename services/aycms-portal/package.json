@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "node --input-type=module -e \"import { execFileSync } from 'node:child_process'; if (process.env.NETLIFY === 'true') execFileSync(process.execPath, [process.env.npm_execpath, 'ci', '--include=dev'], { stdio: 'inherit' })\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run"
