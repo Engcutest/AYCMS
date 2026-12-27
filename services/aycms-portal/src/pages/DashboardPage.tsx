@@ -15,7 +15,7 @@ export function DashboardPage() {
 
   return (
     <div className="dashboard-page content-width">
-      <div className="dashboard-greeting"><div><p className="eyebrow">DELEGATE PORTAL <span className="portal-dot">•</span> 2027</p><h1>Your convention, <span>your voice.</span></h1><p>Everything you need for GYC 2027 in Berlin, all in one place.</p></div><Button appearance="subtle" icon={<SignOut20Regular />} onClick={() => { api.signOut(); navigate('/attendee/login'); }}>Sign out</Button></div>
+      <div className="dashboard-greeting"><div><p className="eyebrow">ATTENDEE PORTAL <span className="portal-dot">•</span> 2027</p><h1>Your summit, <span>your story.</span></h1><p>Everything you need for AYCMS 2027 in Kenya, all in one place.</p></div><Button appearance="subtle" icon={<SignOut20Regular />} onClick={() => { api.signOut(); navigate('/attendee/login'); }}>Sign out</Button></div>
       <StatusView result={result} onRetry={() => void load()}>{(attendee) => (
         <>
           <section className="dashboard-welcome">
@@ -27,15 +27,15 @@ export function DashboardPage() {
             <section className="dashboard-main">
               <Card className="ticket-card">
                 <div className="ticket-heading"><div><p className="eyebrow">YOUR ATTENDEE PASS</p><h2>You're on the list.</h2></div><span className="ticket-icon"><TicketDiagonal20Regular /></span></div>
-                <div className="ticket-details"><div><small>Convention</small><strong>Global Youth Convention 2027</strong></div><div><small>Application status</small><strong>{attendee.paymentStatus}</strong></div><div><small>Application ID</small><strong>{attendee.registrationId}</strong></div></div>
+                <div className="ticket-details"><div><small>Summit</small><strong>African Youth Changemakers Summit</strong></div><div><small>Payment status</small><strong>{attendee.paymentStatus}</strong></div><div><small>Registration ID</small><strong>{attendee.registrationId}</strong></div></div>
                 <Divider />
-                <div className="ticket-bottom"><span><CalendarLtr20Regular /> June 1–4, 2027</span><span><Location20Regular /> Berlin, Germany</span></div>
+                <div className="ticket-bottom"><span><CalendarLtr20Regular /> April 26–30, 2027</span><span><Location20Regular /> Kenya</span></div>
               </Card>
               <Card className="next-card"><div className="next-icon"><CalendarLtr20Regular /></div><div><Badge appearance="tint" color="informative">UP NEXT</Badge><h3>Save the dates</h3><p>Four days of connection, learning and action are waiting for you.</p></div><Button appearance="subtle" icon={<ArrowRight20Regular />} aria-label="View summit details" onClick={() => navigate('/')} /></Card>
             </section>
             <aside className="dashboard-sidebar">
-              <Card className="checklist-card"><p className="eyebrow">YOUR CHECKLIST</p><h3>{attendee.summitStatus === 'confirmed' ? 'All set for now.' : 'One step remains.'}</h3><div className="check-item"><span className="check-circle"><CheckmarkCircle20Regular /></span><div><strong>Application details saved</strong><small>Your information is ready for review.</small></div></div><Divider /><div className="check-item"><span className="check-circle">02</span><div><strong>Selection {attendee.paymentStatus}</strong><small>Results announced March 25, 2027</small></div></div><Divider /><div className="check-item upcoming"><span className="check-circle">03</span><div><strong>Prepare for Berlin</strong><small>Receive convention and visa guidance.</small></div></div></Card>
-              <Card className="help-card"><span className="help-sparkle">✳</span><h3>We’re here to help.</h3><p>Questions about GYC 2027 or your application? We’d love to hear from you.</p><a href="mailto:info@headwayinstitute.org">Talk to the GYC team <ArrowRight20Regular /></a></Card>
+              <Card className="checklist-card"><p className="eyebrow">YOUR CHECKLIST</p><h3>{attendee.summitStatus === 'confirmed' ? 'All set for now.' : 'One step remains.'}</h3><div className="check-item"><span className="check-circle"><CheckmarkCircle20Regular /></span><div><strong>Registration details saved</strong><small>Your information is ready.</small></div></div><Divider /><div className="check-item"><span className="check-circle">02</span><div><strong>Payment {attendee.paymentStatus}</strong><small>UGX 30,000 or UGX 1,400,000</small></div></div><Divider /><div className="check-item upcoming"><span className="check-circle">03</span><div><strong>Prepare for Kenya</strong><small>April 26–30, 2027</small></div></div></Card>
+              <Card className="help-card"><span className="help-sparkle">✳</span><h3>We’re here to help.</h3><p>Questions about AYCMS 2027 or your registration? We’d love to hear from you.</p><a href="mailto:support@iayl.org">Talk to the summit team <ArrowRight20Regular /></a></Card>
             </aside>
           </div>
           <div className="dashboard-actions"><Link to="/attendee/password/change">Change your password</Link><Link to="/payment/status">View payment details</Link></div>

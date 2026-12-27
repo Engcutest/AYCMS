@@ -41,7 +41,7 @@ export function RegisterPage() {
         <p className="eyebrow">Your future starts here</p>
         <h1>Let’s get to know you.</h1>
         <p>Tell us a little about yourself and why you’re ready to make a difference. Your registration takes just a few minutes.</p>
-        <div className="form-assurance"><span><CheckmarkCircle20Regular /></span><div><strong>GYC 2027 application</strong><small>Scholarship deadline: March 10, 2027 · Ages 18–45</small></div></div>
+        <div className="form-assurance"><span><CheckmarkCircle20Regular /></span><div><strong>AYCMS 2027 registration</strong><small>Kenya · April 26–30, 2027 · Fully funded deadline: February 15</small></div></div>
       </div>
       <Card className="form-card">
         <div className="form-progress"><span className="progress-active">01 <small>Your details</small></span><i /><span>02 <small>Payment</small></span><i /><span>03 <small>You're in</small></span></div>

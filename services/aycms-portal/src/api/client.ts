@@ -56,9 +56,9 @@ export const liveClient: ApiClient = {
       currency: string;
     }>(`/registrations/${encodeURIComponent(id)}`);
     const payment: PaymentSummary = {
-      reference: `GYC2027-${String(registration.id).padStart(4, '0')}`,
-      amount: 'Scholarship application',
-      provider: registration.paymentProvider ?? 'HISA selection',
+      reference: `AYCMS-2027-${String(registration.id).padStart(4, '0')}`,
+      amount: `${registration.currency} ${registration.amount.toLocaleString('en-US')}`,
+      provider: registration.paymentProvider ?? 'MTN / Airtel',
       status: registration.paymentStatus,
     };
     return payment;

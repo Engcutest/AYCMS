@@ -33,18 +33,18 @@ communication = CommunicationProvider()
 @router.get("/summit/overview")
 def summit_overview():
     return {
-        "name": "Global Youth Convention 2027",
-        "location": "Berlin, Germany",
+        "name": "African Youth Changemakers Summit",
+        "location": "Kenya",
         "year": "2027",
-        "status": "Applications open",
-        "description": "A four-day international youth leadership convention featuring keynote speeches, leadership training, interactive workshops, Youth Statements and global networking.",
-        "dates": "June 1-4, 2027",
-        "registrationDeadline": "March 10, 2027",
+        "status": "Registration open",
+        "description": "A four-day African youth summit bringing changemakers together for leadership, partnership and practical community action.",
+        "dates": "April 26-30, 2027",
+        "registrationDeadline": "February 15, 2027",
         "forum": {
-            "name": "Fully Funded Scholarship",
-            "location": "Berlin, Germany",
+            "name": "Self-Funded",
+            "location": "Kenya",
             "year": "2027",
-            "status": "70 seats",
+            "status": "Confirmed slot",
         },
     }
 
@@ -76,8 +76,8 @@ def create_registration(body: RegistrationCreate):
     return {
         "id": registration_id,
         "paymentStatus": "pending",
-        "amount": 0,
-        "currency": "USD",
+        "amount": 30000,
+        "currency": "UGX",
         "paymentSession": {"status": "pending"},
     }
 
@@ -92,8 +92,8 @@ def get_registration(id: int):
         "name": f"{row['first_name']} {row['last_name']}",
         "paymentStatus": row["payment_status"],
         "paymentProvider": row["payment_provider"],
-        "amount": 0,
-        "currency": "USD",
+        "amount": 30000,
+        "currency": "UGX",
     }
 
 

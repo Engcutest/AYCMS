@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Badge, Button, Card, CardFooter, CardHeader, Divider } from '@fluentui/react-components';
+import { Badge, Button, Card, CardFooter, Divider } from '@fluentui/react-components';
 import { ArrowRight20Regular, CalendarLtr20Regular, CheckmarkCircle20Regular, Location20Regular, PeopleCommunity20Regular, Sparkle20Regular } from '@fluentui/react-icons';
 import { api, type ApiResult } from '../api';
 import { StatusView } from '../components/StatusView';
@@ -24,58 +24,70 @@ export function OverviewPage() {
     <div className="overview-page">
       <section className="hero content-width">
         <div className="hero-copy">
-          <Badge appearance="tint" color="informative" icon={<Sparkle20Regular />}>Scholarship applications open</Badge>
-          <p className="eyebrow">4th edition · HISA - Public Policy Research Institute</p>
-          <h1>Youth voices.<br /><span>Global impact.</span></h1>
-          <p className="hero-intro">Join young leaders in Berlin for four days of leadership training, Youth Statements and global networking focused on the 2030 Agenda.</p>
+          <Badge appearance="tint" color="informative" icon={<Sparkle20Regular />}>Registration is open</Badge>
+          <p className="eyebrow">International Assembly of Youth Leaders</p>
+          <h1>Young people.<br /><span>Lasting change.</span></h1>
+          <p className="hero-intro">Join African youth changemakers in Kenya for four days of leadership, practical action and meaningful community partnership.</p>
           <div className="hero-buttons">
             <Button as="a" href="/register" onClick={go('/register')} appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after">Start your registration</Button>
             <a className="text-link" href="#summit-details">Explore the summit <span>↓</span></a>
           </div>
-          <div className="hero-proof"><span className="proof-icon"><PeopleCommunity20Regular /></span><span><strong>300 scholarship seats.</strong><br />One global youth community.</span></div>
+          <div className="hero-proof"><span className="proof-icon"><PeopleCommunity20Regular /></span><span><strong>Fully and partially funded.</strong><br />Plus confirmed self-funded places.</span></div>
         </div>
         <div className="hero-art" aria-label="Summit highlights">
           <div className="art-glow" />
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
           <div className="art-star star-one">✳</div><div className="art-star star-two">✦</div>
           <div className="art-card art-top"><span className="art-icon"><PeopleCommunity20Regular /></span><span>Ideas into<br /><b>impact</b></span></div>
-          <div className="art-center"><div className="art-center-inner">GYC<br /><span>2027</span></div></div>
+          <div className="art-center"><div className="art-center-inner">AY<br /><span>2027</span></div></div>
           <div className="art-card art-bottom"><span className="mini-avatars"><i>A</i><i>Y</i><i>+</i></span><span>Meet your<br /><b>next community</b></span></div>
-          <div className="art-location"><Location20Regular /> Berlin, Germany</div>
+          <div className="art-location"><Location20Regular /> Kenya</div>
         </div>
       </section>
 
       <section className="quick-facts content-width" id="summit-details">
-        <div className="fact"><span className="fact-icon"><CalendarLtr20Regular /></span><div><small>When</small><strong>June 1–4, 2027</strong></div></div>
-        <div className="fact"><span className="fact-icon"><Location20Regular /></span><div><small>Where</small><strong>Berlin, Germany</strong></div></div>
-        <div className="fact"><span className="fact-icon"><CheckmarkCircle20Regular /></span><div><small>Scholarships</small><strong>300 seats</strong></div></div>
+        <div className="fact"><span className="fact-icon"><CalendarLtr20Regular /></span><div><small>When</small><strong>April 26–30, 2027</strong></div></div>
+        <div className="fact"><span className="fact-icon"><Location20Regular /></span><div><small>Where</small><strong>Kenya</strong></div></div>
+        <div className="fact"><span className="fact-icon"><CheckmarkCircle20Regular /></span><div><small>Fully funded deadline</small><strong>February 15, 2027</strong></div></div>
         <div className="fact"><span className="fact-icon"><PeopleCommunity20Regular /></span><div><small>Who it's for</small><strong>Ages 18–45</strong></div></div>
       </section>
 
       <section className="section-block content-width">
         <div className="section-heading">
-          <div><p className="eyebrow">Your next chapter</p><h2>More than a convention.</h2></div>
-          <p>Join practical learning, international dialogue and community action built around youth leadership and the 2030 Agenda.</p>
+          <div><p className="eyebrow">Your next chapter</p><h2>More than a summit.</h2></div>
+          <p>Come for the conversations. Leave with the people, confidence and practical tools to make ideas real.</p>
         </div>
         <div className="benefit-grid">
           <Card className="benefit-card"><span className="benefit-number">01</span><h3>Build leadership skills</h3><p>Take part in practical training and interactive workshops led by experienced trainers.</p></Card>
-          <Card className="benefit-card"><span className="benefit-number">02</span><h3>Deliver a Youth Statement</h3><p>Selected delegates present community ideas and priorities to an international audience.</p></Card>
-          <Card className="benefit-card"><span className="benefit-number">03</span><h3>Graduate and connect</h3><p>Build a global network and receive a certificate of participation at the closing ceremony.</p></Card>
+          <Card className="benefit-card"><span className="benefit-number">02</span><h3>Turn ideas into action</h3><p>Build practical skills and partnerships for sustainable community change.</p></Card>
+          <Card className="benefit-card"><span className="benefit-number">03</span><h3>Take it home</h3><p>Leave with new partnerships and a plan to create change where you live.</p></Card>
         </div>
       </section>
 
       <section className="summit-section content-width">
-        <div className="section-heading"><div><p className="eyebrow">Choose how to participate</p><h2>Scholarships and direct plans.</h2></div></div>
+        <div className="section-heading plan-heading">
+          <div><p className="eyebrow">Choose how to participate</p><h2>Funding and participation plans.</h2></div>
+          <p>Compare the funded and self-funded routes, then choose the option that fits your plans.</p>
+        </div>
         <StatusView result={result} onRetry={() => void load()}>{(data) => (
-          <div className="summit-grid">
+          <div className="summit-grid plan-grid">
             {[data, data.forum].map((summit, index) => {
               const isMain = index === 0;
               return (
-                <Card className={`summit-card ${isMain ? 'summit-primary' : ''}`} key={summit.name}>
-                  <CardHeader header={<div><Badge appearance="tint" color={isMain ? 'brand' : 'informative'}>{summit.status}</Badge><h3>{summit.name}</h3></div>} />
+                <Card className={`summit-card plan-card ${isMain ? 'plan-funded' : 'plan-self-funded'}`} key={summit.name}>
+                  <div className="plan-card-heading">
+                    <span className="plan-icon"><PeopleCommunity20Regular /></span>
+                    <Badge appearance="tint" color={isMain ? 'brand' : 'informative'}>{summit.status}</Badge>
+                  </div>
+                  <p className="plan-kicker">{isMain ? 'Fully or partially funded' : 'Self-funded'}</p>
+                  <h3>{summit.name}</h3>
+                  <p className="plan-description">{isMain ? data.description : 'A confirmed place for direct participants paying the full participation fee.'}</p>
                   <div className="summit-card-details"><span><Location20Regular /> {summit.location}</span><span><CalendarLtr20Regular /> {summit.year}</span></div>
-                  {isMain && <p>{data.description}</p>}
-                  {!isMain && <p>Airfare is included only under the fully funded category. The partially funded and forum access categories offer different levels of support.</p>}
+                  <div className="summit-plan-price"><span>Participation amount</span><strong>{isMain ? 'UGX 30,000' : 'UGX 1,400,000'}</strong></div>
+                  <div className="plan-facts">
+                    <div><small>Funding</small><strong>{isMain ? 'Fully or partially funded' : 'Self-funded'}</strong></div>
+                    <div><small>Place</small><strong>{isMain ? 'Selection required' : 'Confirmed slot'}</strong></div>
+                  </div>
                   <CardFooter><Button as="a" href="/register" onClick={go('/register')} appearance={isMain ? 'primary' : 'secondary'} icon={<ArrowRight20Regular />} iconPosition="after">Register your interest</Button></CardFooter>
                 </Card>
               );
@@ -90,9 +102,9 @@ export function OverviewPage() {
           <div className="step-list">
             <div className="step-item"><span>01</span><div><h3>Tell us about you</h3><p>Share a few details and what brings you here.</p></div></div>
             <Divider />
-            <div className="step-item"><span>02</span><div><h3>Select a participation plan</h3><p>Choose a scholarship category or compare direct participation options.</p></div></div>
+            <div className="step-item"><span>02</span><div><h3>Choose your plan</h3><p>Fully or partially funded requires selection; self-funded provides a confirmed slot.</p></div></div>
             <Divider />
-            <div className="step-item"><span>03</span><div><h3>Prepare for Berlin</h3><p>After selection or direct confirmation, receive visa guidance and convention updates.</p></div></div>
+            <div className="step-item"><span>03</span><div><h3>Prepare for Kenya</h3><p>Receive event updates and confirmation after your payment or selection is verified.</p></div></div>
           </div>
         </div>
       </section>
