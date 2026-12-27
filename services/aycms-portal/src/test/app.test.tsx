@@ -61,6 +61,14 @@ describe('AYCMS portal routes', () => {
     expect(await screen.findByRole('heading', { name: 'Self Funded' })).toBeInTheDocument();
   });
 
+  it('keeps the homepage visible when the API path serves the portal HTML', async () => {
+    window.history.pushState({}, '', '/');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<!doctype html><html></html>')));
+    render(<App />);
+    expect(await screen.findByText(/summit services are temporarily unavailable/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /young people/i })).toBeInTheDocument();
+  });
+
   it('shows the signed-in attendee dashboard from the API', async () => {
     localStorage.setItem('aycms.accessToken', 'test-token');
     window.history.pushState({}, '', '/attendee/dashboard');
