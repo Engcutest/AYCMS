@@ -24,6 +24,11 @@ beforeEach(() => {
         description: 'A four-day African youth leadership summit.',
         dates: 'April 26-30, 2027',
         registrationDeadline: 'February 15, 2027',
+        participationPlans: [
+          { id: 'fully_funded', name: 'Fully Funded', amount: 35000, currency: 'UGX', slots: 37, guaranteedPlace: false },
+          { id: 'partially_funded', name: 'Partially Funded', amount: 80000, currency: 'UGX', slots: 88, guaranteedPlace: true },
+          { id: 'self_funded', name: 'Self Funded', amount: 350000, currency: 'UGX', slots: null, guaranteedPlace: true },
+        ],
         forum: { name: 'Self-Funded', location: 'Kenya', year: '2027', status: 'Confirmed slot' },
       });
     }
@@ -53,7 +58,7 @@ describe('AYCMS portal routes', () => {
     render(<App />);
     expect(await screen.findByRole('heading', { name: /young people/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /create account/i }).length).toBeGreaterThan(0);
-    expect(await screen.findByText('Self-Funded')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Self Funded' })).toBeInTheDocument();
   });
 
   it('shows the signed-in attendee dashboard from the API', async () => {
@@ -66,9 +71,10 @@ describe('AYCMS portal routes', () => {
   });
 
   it('provides a registration form route', async () => {
-    window.history.pushState({}, '', '/register');
+    window.history.pushState({}, '', '/register?plan=partially_funded');
     render(<App />);
     expect(await screen.findByRole('heading', { name: /let’s get to know you/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Participation plan' })).toHaveValue('partially_funded');
     expect(screen.getByRole('button', { name: /continue to payment/i })).toBeInTheDocument();
   });
 

@@ -5,12 +5,14 @@ import type {
   LoginResponse,
   PaymentSummary,
   RegistrationInput,
+  ParticipationPlanId,
   SummitOverview,
 } from './index';
 
 const apiRoot = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 const apiBase = `${apiRoot}/api`;
 const registrationKey = 'aycms.registrationId';
+const registrationPhoneKey = 'aycms.registrationPhone';
 const identifierKey = 'aycms.identifier';
 const tokenKey = 'aycms.accessToken';
 
@@ -51,14 +53,15 @@ export const liveClient: ApiClient = {
     const registration = await request<{
       id: number;
       paymentStatus: string;
-      paymentProvider: string | null;
       amount: number;
       currency: string;
+      participationPlanName: string;
     }>(`/registrations/${encodeURIComponent(id)}`);
     const payment: PaymentSummary = {
       reference: `AYCMS-2027-${String(registration.id).padStart(4, '0')}`,
-      amount: `${registration.currency} ${registration.amount.toLocaleString('en-US')}`,
-      provider: registration.paymentProvider ?? 'MTN / Airtel',
+      plan: registration.participationPlanName,
+      amount: `Shs. ${registration.amount.toLocaleString('en-US')}/=`,
+      phone: localStorage.getItem(registrationPhoneKey) ?? '',
       status: registration.paymentStatus,
     };
     return payment;
@@ -88,11 +91,12 @@ export const liveClient: ApiClient = {
   }),
 
   register: (input: RegistrationInput) => result(async () => {
-    const response = await request<{ id: number }>('/registrations', {
+    const response = await request<{ id: number; amount: number; currency: string; participationPlan: ParticipationPlanId }>('/registrations', {
       method: 'POST',
       body: JSON.stringify({ ...input, email: input.email || null }),
     });
     localStorage.setItem(registrationKey, String(response.id));
+    localStorage.setItem(registrationPhoneKey, input.phone);
     return response;
   }),
 

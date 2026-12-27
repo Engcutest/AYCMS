@@ -66,6 +66,7 @@ class Database:
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     first_name TEXT NOT NULL,
                     last_name TEXT NOT NULL,
+                    participation_plan TEXT NOT NULL DEFAULT 'fully_funded',
                     gender TEXT NOT NULL,
                     date_of_birth TEXT NOT NULL,
                     email TEXT,

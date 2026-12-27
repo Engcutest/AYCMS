@@ -1,14 +1,17 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card, Checkbox, Field, Input, MessageBar, MessageBarBody, Select, Textarea } from '@fluentui/react-components';
 import { ArrowLeft20Regular, ArrowRight20Regular, CheckmarkCircle20Regular, ShieldLock20Regular } from '@fluentui/react-icons';
-import { api } from '../api';
+import { api, type ParticipationPlanId } from '../api';
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedPlan = searchParams.get('plan');
+  const initialPlan: ParticipationPlanId = requestedPlan === 'partially_funded' || requestedPlan === 'self_funded' ? requestedPlan : 'fully_funded';
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [form, setForm] = useState({ firstName: '', lastName: '', gender: '', dateOfBirth: '', email: '', country: '', phone: '', reason: '', termsAccepted: false });
+  const [form, setForm] = useState({ firstName: '', lastName: '', gender: '', dateOfBirth: '', email: '', country: '', phone: '', reason: '', participationPlan: initialPlan, termsAccepted: false });
   const update = (key: keyof typeof form) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((value) => ({ ...value, [key]: event.target.value }));
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -26,6 +29,7 @@ export function RegisterPage() {
       nationality: form.country,
       phone: form.phone,
       motivation: form.reason,
+      participationPlan: form.participationPlan,
       termsAccepted: true,
     });
     setBusy(false);
@@ -48,6 +52,13 @@ export function RegisterPage() {
         <h2>About you</h2><p className="form-card-subtitle">A few details to help us welcome you.</p>
         {error && <MessageBar intent="error"><MessageBarBody>{error}</MessageBarBody></MessageBar>}
         <form onSubmit={submit} className="form-fields">
+          <Field label="Participation plan" required>
+            <Select required value={form.participationPlan} onChange={update('participationPlan')}>
+              <option value="fully_funded">Fully Funded · 37 slots · Shs. 35,000/=</option>
+              <option value="partially_funded">Partially Funded · 88 slots · Shs. 80,000/= · Guaranteed place</option>
+              <option value="self_funded">Self Funded · Shs. 350,000/= · Guaranteed place</option>
+            </Select>
+          </Field>
           <div className="form-row">
             <Field label="First name" required><Input required autoComplete="given-name" value={form.firstName} onChange={update('firstName')} /></Field>
             <Field label="Last name" required><Input required autoComplete="family-name" value={form.lastName} onChange={update('lastName')} /></Field>

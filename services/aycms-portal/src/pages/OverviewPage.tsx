@@ -2,18 +2,13 @@ import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Badge, Button, Card, CardFooter, Divider } from '@fluentui/react-components';
 import { ArrowRight20Regular, CalendarLtr20Regular, CheckmarkCircle20Regular, Location20Regular, PeopleCommunity20Regular, Sparkle20Regular } from '@fluentui/react-icons';
-import { api, type ApiResult } from '../api';
+import { api, type ApiResult, type SummitOverview } from '../api';
 import { StatusView } from '../components/StatusView';
-
-type Overview = {
-  name: string; location: string; year: string; status: string; description: string; dates: string; registrationDeadline: string;
-  forum: { name: string; location: string; year: string; status: string };
-};
 
 export function OverviewPage() {
   const navigate = useNavigate();
-  const [result, setResult] = useState<ApiResult<Overview> | null>(null);
-  const load = useCallback(async () => setResult(await api.getOverview() as ApiResult<Overview>), []);
+  const [result, setResult] = useState<ApiResult<SummitOverview> | null>(null);
+  const load = useCallback(async () => setResult(await api.getOverview()), []);
   useEffect(() => { void load(); }, [load]);
   const go = (to: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -67,28 +62,32 @@ export function OverviewPage() {
       <section className="summit-section content-width">
         <div className="section-heading plan-heading">
           <div><p className="eyebrow">Choose how to participate</p><h2>Funding and participation plans.</h2></div>
-          <p>Compare the funded and self-funded routes, then choose the option that fits your plans.</p>
+          <p>Compare the available funding and participation options, then choose the plan that fits you.</p>
         </div>
         <StatusView result={result} onRetry={() => void load()}>{(data) => (
           <div className="summit-grid plan-grid">
-            {[data, data.forum].map((summit, index) => {
-              const isMain = index === 0;
+            {data.participationPlans.map((plan) => {
+              const description = plan.id === 'fully_funded'
+                ? 'Apply for a fully funded place. Places are awarded through selection.'
+                : plan.id === 'partially_funded'
+                  ? 'Choose a partially funded place with guaranteed participation.'
+                  : 'Secure a place by paying the full participation amount.';
               return (
-                <Card className={`summit-card plan-card ${isMain ? 'plan-funded' : 'plan-self-funded'}`} key={summit.name}>
+                <Card className={`summit-card plan-card plan-${plan.id}`} key={plan.id}>
                   <div className="plan-card-heading">
                     <span className="plan-icon"><PeopleCommunity20Regular /></span>
-                    <Badge appearance="tint" color={isMain ? 'brand' : 'informative'}>{summit.status}</Badge>
+                    <Badge appearance="tint" color={plan.guaranteedPlace ? 'success' : 'informative'}>{plan.slots ? `${plan.slots} slots` : 'Guaranteed place'}</Badge>
                   </div>
-                  <p className="plan-kicker">{isMain ? 'Fully or partially funded' : 'Self-funded'}</p>
-                  <h3>{summit.name}</h3>
-                  <p className="plan-description">{isMain ? data.description : 'A confirmed place for direct participants paying the full participation fee.'}</p>
-                  <div className="summit-card-details"><span><Location20Regular /> {summit.location}</span><span><CalendarLtr20Regular /> {summit.year}</span></div>
-                  <div className="summit-plan-price"><span>Participation amount</span><strong>{isMain ? 'UGX 30,000' : 'UGX 1,400,000'}</strong></div>
+                  <p className="plan-kicker">{plan.guaranteedPlace ? 'Guaranteed participation' : 'Selection required'}</p>
+                  <h3>{plan.name}</h3>
+                  <p className="plan-description">{description}</p>
+                  <div className="summit-card-details"><span><Location20Regular /> {data.location}</span><span><CalendarLtr20Regular /> {data.year}</span></div>
+                  <div className="summit-plan-price"><span>Participation amount</span><strong>Shs. {plan.amount.toLocaleString('en-US')}/=</strong></div>
                   <div className="plan-facts">
-                    <div><small>Funding</small><strong>{isMain ? 'Fully or partially funded' : 'Self-funded'}</strong></div>
-                    <div><small>Place</small><strong>{isMain ? 'Selection required' : 'Confirmed slot'}</strong></div>
+                    <div><small>Available places</small><strong>{plan.slots ? `${plan.slots} slots` : 'Open'}</strong></div>
+                    <div><small>Place status</small><strong>{plan.guaranteedPlace ? 'Guaranteed place' : 'Selection required'}</strong></div>
                   </div>
-                  <CardFooter><Button as="a" href="/register" onClick={go('/register')} appearance={isMain ? 'primary' : 'secondary'} icon={<ArrowRight20Regular />} iconPosition="after">Register your interest</Button></CardFooter>
+                  <CardFooter><Button as="a" href={`/register?plan=${plan.id}`} onClick={go(`/register?plan=${plan.id}`)} appearance={plan.id === 'fully_funded' ? 'primary' : 'secondary'} icon={<ArrowRight20Regular />} iconPosition="after">Choose this plan</Button></CardFooter>
                 </Card>
               );
             })}
@@ -102,7 +101,7 @@ export function OverviewPage() {
           <div className="step-list">
             <div className="step-item"><span>01</span><div><h3>Tell us about you</h3><p>Share a few details and what brings you here.</p></div></div>
             <Divider />
-            <div className="step-item"><span>02</span><div><h3>Choose your plan</h3><p>Fully or partially funded requires selection; self-funded provides a confirmed slot.</p></div></div>
+            <div className="step-item"><span>02</span><div><h3>Choose your plan</h3><p>Fully funded places require selection; partially funded and self-funded plans include a guaranteed place.</p></div></div>
             <Divider />
             <div className="step-item"><span>03</span><div><h3>Prepare for Kenya</h3><p>Receive event updates and confirmation after your payment or selection is verified.</p></div></div>
           </div>

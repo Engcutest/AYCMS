@@ -21,8 +21,12 @@ def test_summit_overview(client):
     response = client.get("/api/summit/overview")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["name"] == "Global Youth Convention 2027"
-    assert payload["forum"]["name"] == "Fully Funded Scholarship"
+    assert payload["name"] == "African Youth Changemakers Summit"
+    assert [(plan["id"], plan["amount"], plan["slots"]) for plan in payload["participationPlans"]] == [
+        ("fully_funded", 35000, 37),
+        ("partially_funded", 80000, 88),
+        ("self_funded", 350000, None),
+    ]
 
 
 def test_registration_payment_callback_login_flow(client):
@@ -46,7 +50,7 @@ def test_registration_payment_callback_login_flow(client):
             "paymentId": f"PAY-{registration_id}",
             "status": "paid",
             "provider": "MTN",
-            "amount": 30000,
+            "amount": 35000,
             "currency": "UGX",
             "signature": "development",
         })
@@ -60,7 +64,7 @@ def test_registration_payment_callback_login_flow(client):
         "paymentId": f"PAY-{registration_id}",
         "status": "paid",
         "provider": "MTN",
-        "amount": 30000,
+        "amount": 35000,
         "currency": "UGX",
         "signature": "development",
     })
@@ -131,7 +135,7 @@ def test_phone_only_registration_and_failed_payment(client):
         "paymentId": f"PAY-FAIL-{registration_id}",
         "status": "failed",
         "provider": "Airtel",
-        "amount": 30000,
+        "amount": 35000,
         "currency": "UGX",
         "signature": "development",
     })
@@ -153,3 +157,29 @@ def test_standard_validation_error(client):
     response = client.post("/api/registrations", json={"firstName": ""})
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+@pytest.mark.parametrize(
+    ("plan", "amount"),
+    [("fully_funded", 35000), ("partially_funded", 80000), ("self_funded", 350000)],
+)
+def test_registration_persists_selected_plan_and_amount(client, plan, amount):
+    registration = client.post("/api/registrations", json={
+        "firstName": "Amina",
+        "lastName": "Nakato",
+        "gender": "Female",
+        "dateOfBirth": "2000-01-01",
+        "email": "amina@example.org",
+        "phone": "+256700000000",
+        "nationality": "Ugandan",
+        "termsAccepted": True,
+        "motivation": "I want to lead community climate action.",
+        "participationPlan": plan,
+    })
+    assert registration.status_code == 201
+    assert registration.json()["participationPlan"] == plan
+    assert registration.json()["amount"] == amount
+
+    details = client.get(f"/api/registrations/{registration.json()['id']}")
+    assert details.json()["participationPlan"] == plan
+    assert details.json()["amount"] == amount

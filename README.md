@@ -15,10 +15,10 @@ Open:
 
 ## API and portal services
 
-The service-based API uses PostgreSQL in the Compose setup. Compose waits for PostgreSQL, applies the schema migration, and then starts the API:
+The portal API and PostgreSQL run as Compose services. In VS Code, run **AYCMS: Start PostgreSQL & API** to start both in the background. The API waits for the database health check, applies schema migrations, and then starts serving registration requests. Both services restart automatically when Docker restarts unless explicitly stopped. The AYCMS database is published on host port `5433` to avoid conflicting with another PostgreSQL service already using `5432`.
 
 ```sh
-docker compose up --build
+docker compose up -d --build
 ```
 
 The migration creates schema only; it does not add attendee, account, or payment records. To apply it directly from the workspace against local PostgreSQL:
@@ -27,20 +27,20 @@ The migration creates schema only; it does not add attendee, account, or payment
 python -m alembic -c services/aycms-api/alembic.ini upgrade head
 ```
 
-Run the portal in a separate terminal:
+Run the portal in a separate terminal (or use **AYCMS: Start Portal Dev Server**):
 
 ```sh
 npm --prefix services/aycms-portal run dev
 ```
 
-The portal's Vite proxy forwards `/api` requests to `http://localhost:8000`.
+The portal's Vite proxy forwards `/api` requests to `http://localhost:8000`. The local portal is available at `http://localhost:5173`, and the API health check is at `http://localhost:8000/api/health`. These development services require this computer and Docker Desktop to remain on; they are not a public internet deployment.
 
 ## Current implementation
 
-- Three-step registration with progress, inline validation and required-field warnings
-- Personal, motivation and payment sections
-- SQLite persistence
-- UGX 30,000 registration fee
+- Registration with inline validation and required-field warnings
+- Personal details and participation-plan selection
+- PostgreSQL persistence for the service-based portal API; SQLite remains available to the legacy `app.py` application
+- Plan-specific UGX amounts returned to the payment status page
 - MTN/Airtel demo payment controls
 - One-time password creation after successful demo confirmation
 - Password replacement at first login
@@ -58,9 +58,9 @@ The African Youth Changemakers Summit is organized by the International Assembly
 
 | Plan | Fee | Attendance condition |
 |---|---:|---|
-| Fully funded | UGX 30,000 | Selection is required |
-| Partially funded | UGX 30,000 | Selection is required |
-| Self-funded | UGX 1,400,000 | Confirmed slot |
+| Fully funded | Shs. 35,000/= | 37 slots; selection is required |
+| Partially funded | Shs. 80,000/= | 88 slots; guaranteed place |
+| Self-funded | Shs. 350,000/= | Guaranteed place |
 
 ### Payment methods
 

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.models.domain import PARTICIPATION_PLANS
 from app.schemas.routes import (
     RegistrationCreate,
     ProviderCallback,
@@ -40,6 +41,17 @@ def summit_overview():
         "description": "A four-day African youth summit bringing changemakers together for leadership, partnership and practical community action.",
         "dates": "April 26-30, 2027",
         "registrationDeadline": "February 15, 2027",
+        "participationPlans": [
+            {
+                "id": plan_id,
+                "name": plan["name"],
+                "amount": plan["amount"],
+                "currency": "UGX",
+                "slots": plan["slots"],
+                "guaranteedPlace": plan["guaranteed_place"],
+            }
+            for plan_id, plan in PARTICIPATION_PLANS.items()
+        ],
         "forum": {
             "name": "Self-Funded",
             "location": "Kenya",
@@ -73,11 +85,13 @@ def health():
 @router.post("/registrations", status_code=201)
 def create_registration(body: RegistrationCreate):
     registration_id = registrations.create(body)
+    plan = PARTICIPATION_PLANS[body.participationPlan]
     return {
         "id": registration_id,
         "paymentStatus": "pending",
-        "amount": 30000,
+        "amount": plan["amount"],
         "currency": "UGX",
+        "participationPlan": body.participationPlan,
         "paymentSession": {"status": "pending"},
     }
 
@@ -87,13 +101,16 @@ def get_registration(id: int):
     row = registrations.get(id)
     if row is None:
         return error_response(404, "REGISTRATION_NOT_FOUND", "Registration not found")
+    plan = PARTICIPATION_PLANS[row["participation_plan"]]
     return {
         "id": row["id"],
         "name": f"{row['first_name']} {row['last_name']}",
         "paymentStatus": row["payment_status"],
         "paymentProvider": row["payment_provider"],
-        "amount": 30000,
+        "amount": plan["amount"],
         "currency": "UGX",
+        "participationPlan": row["participation_plan"],
+        "participationPlanName": plan["name"],
     }
 
 
@@ -115,6 +132,9 @@ def provider_callback(body: ProviderCallback):
     row = registrations.get(body.registrationId)
     if row is None:
         return error_response(404, "REGISTRATION_NOT_FOUND", "Registration not found")
+    expected_amount = PARTICIPATION_PLANS[row["participation_plan"]]["amount"]
+    if body.amount != expected_amount or body.currency != "UGX":
+        return error_response(400, "PAYMENT_AMOUNT_MISMATCH", "Payment amount does not match the selected participation plan")
     recorded = accounts.record_payment(
         body.registrationId, body.paymentId, body.provider, body.amount,
         body.currency, body.status, body.signature,

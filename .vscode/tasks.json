@@ -16,8 +16,15 @@
       "problemMatcher": []
     },
     {
-      "label": "AYCMS: Start PostgreSQL & Migrate",
-      "dependsOn": ["AYCMS: Start PostgreSQL", "AYCMS: Run DB Migrations"],
+      "label": "AYCMS: Start API",
+      "type": "shell",
+      "command": "docker compose up -d --build api",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AYCMS: Start PostgreSQL & API",
+      "dependsOn": ["AYCMS: Start PostgreSQL", "AYCMS: Start API"],
       "dependsOrder": "sequence",
       "problemMatcher": []
     },

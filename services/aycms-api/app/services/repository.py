@@ -28,16 +28,16 @@ class RegistrationRepository:
             sql = (
                 """
                 INSERT INTO registrations (
-                    first_name, last_name, gender, date_of_birth, email, phone, whatsapp,
+                    first_name, last_name, participation_plan, gender, date_of_birth, email, phone, whatsapp,
                     nationality, region, city, motivation, heard_from, terms_accepted,
                     payment_status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
                 """ + returning
             )
             cursor = connection.execute(
                 sql,
                 (
-                    data.firstName, data.lastName, data.gender, data.dateOfBirth.isoformat(),
+                    data.firstName, data.lastName, data.participationPlan, data.gender, data.dateOfBirth.isoformat(),
                     str(data.email) if data.email else None, data.phone, data.whatsapp,
                     data.nationality, data.region, data.city, data.motivation,
                     data.heardFrom, True, datetime.now(timezone.utc).isoformat(),

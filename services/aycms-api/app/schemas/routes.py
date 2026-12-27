@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
@@ -18,6 +18,7 @@ class RegistrationCreate(BaseModel):
     city: Optional[str] = None
     motivation: Optional[str] = Field(default=None, min_length=20)
     heardFrom: Optional[str] = None
+    participationPlan: Literal["fully_funded", "partially_funded", "self_funded"] = "fully_funded"
     termsAccepted: bool
 
     @field_validator("firstName", "lastName", "gender", "phone", "nationality")
@@ -52,7 +53,7 @@ class ProviderCallback(BaseModel):
     paymentId: str = Field(min_length=1)
     status: str
     provider: str
-    amount: int = Field(default=30000)
+    amount: int = Field(default=35000)
     currency: str = "UGX"
     signature: str = Field(min_length=1)
 
